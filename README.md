@@ -1,27 +1,46 @@
-# Site Carla Cirilo (React + Vite)
+# Site profissional – Carla Cirilo
 
-## Rodar no VS Code
-Precisa do Node.js (nodejs.org, versão LTS). No terminal do VS Code:
+Site institucional em React, publicado na Vercel. Todo o conteúdo fica em um único arquivo de dados, e os componentes cuidam só da apresentação: para mudar um texto ou criar uma página, não é preciso mexer em componente nenhum.
 
-    npm install
-    npm run dev
+**No ar:** https://portfolio-carla-ecru.vercel.app/
 
-Abra o endereço que aparecer (normalmente http://localhost:5173).
-Para publicar: `npm run build` gera a pasta `dist/` (envie para Vercel/Netlify) ou conecte o repositório na Vercel.
+## Destaques técnicos
+
+- **React 18 + Vite**, sem outras dependências
+- **Conteúdo separado da apresentação:** textos, páginas, menu, links e contatos ficam em `src/data/conteudo.js`
+- **Páginas montadas por blocos:** `Page` monta cada página a partir de uma lista de blocos, e `Blocks` renderiza cada tipo (título, parágrafo, citação, lista, imagem, cards e botão)
+- **Animação de abertura** com assinatura em SVG (`Intro`)
+- **Publicado na Vercel**, com build de produção gerado pelo Vite
 
 ## Estrutura
-- src/data/conteudo.js        -> TODOS os textos, páginas, menu, links e contatos
-- src/styles/style.css        -> cores e fontes (início, em :root) e visual
-- src/components/Intro.jsx    -> assinatura animada de abertura
-- src/components/Header.jsx   -> menu
-- src/components/Page.jsx     -> montagem de cada página
-- src/components/Blocks.jsx   -> tipos de bloco (h2, p, q, ul, img, cards, btn)
-- public/img/                 -> imagens
 
-## Nova página
-Copie um item de PAGINAS em conteudo.js e troque `id` e `menu`.
+```
+src/
+├── data/conteudo.js      # todo o conteúdo do site
+├── components/
+│   ├── Intro.jsx         # assinatura animada de abertura
+│   ├── Header.jsx        # menu
+│   ├── Page.jsx          # montagem de cada página
+│   └── Blocks.jsx        # tipos de bloco
+└── styles/style.css      # cores, fontes e visual
+public/img/               # imagens
+```
 
-## Assinatura
-- Velocidade: DURACAO em Intro.jsx. Nome: NOME. Fonte: --sign no style.css.
-- Assinatura real: troque o <text> por <path d="..."> exportado em SVG do seu desenho
-  (mantenha mask="url(#caneta)").
+## Como rodar
+
+Precisa do Node.js (versão LTS).
+
+```bash
+npm install
+npm run dev
+```
+
+Abra o endereço que aparecer no terminal (normalmente http://localhost:5173). Para gerar a versão de produção: `npm run build`.
+
+## Como adicionar uma página
+
+Copie um item de `PAGINAS` em `src/data/conteudo.js` e troque o `id` e o `menu`.
+
+---
+
+Desenvolvido por [Vicenzo Cirilo](https://www.linkedin.com/in/vicenzo-cirilo/)
